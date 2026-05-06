@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A View from the Bridge | Test Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1c;
+    --bg-card: #121826;
+    --bg-card-hover: #1a2236;
+    --bg-elevated: #1a2236;
+    --border: #2a3349;
+    --border-soft: #1f2738;
+    --text: #e8eaed;
+    --text-dim: #a3a8b8;
+    --text-faint: #6c7286;
+    --accent: #c9a96e;
+    --accent-soft: #8a7a52;
+    --green: #6db876;
+    --rose: #d49494;
+    --blue: #8fb4d8;
+    --code-bg: #1a2236;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 32px 20px 80px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 36px;
+  }
+  .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h1 .italic { font-style: italic; color: var(--accent); }
+  .subtitle {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 640px;
+    margin-bottom: 18px;
+  }
+  .meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  .meta strong { color: var(--text); font-weight: 500; }
+
+  /* SECTIONS */
+  section { margin-bottom: 44px; }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+  .section-intro {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 22px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 24px 28px;
+  }
+  .card-accent { border-left: 3px solid var(--accent); }
+
+  /* FORMULA */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 14px;
+  }
+  .formula-step {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 4px;
+  }
+  .formula-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .formula-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .formula-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .formula-example {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: var(--bg-elevated);
+    border-left: 2px solid var(--accent-soft);
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .formula-example strong { color: var(--text); }
+
+  /* TIME PLAN */
+  .time-track {
+    display: flex;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 18px 0 14px;
+    height: 44px;
+  }
+  .time-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bg);
+    border-right: 1px solid var(--bg);
+  }
+  .time-block:last-child { border-right: none; }
+  .time-plan { background: #c9a96e; }
+  .time-intro { background: #8fb4d8; }
+  .time-body { background: #6db876; color: var(--bg); }
+  .time-conclude { background: #d49494; }
+  .time-check { background: #a685c4; }
+
+  .time-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 22px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .time-detail div strong { color: var(--text); font-weight: 500; }
+
+  /* THEME NAV */
+  .theme-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .theme-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    color: var(--text-dim);
+    padding: 14px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .theme-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .theme-btn.active {
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-color: var(--accent);
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+  .theme-btn-num {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 13px;
+    margin-right: 8px;
+  }
+
+  /* THEME PANEL */
+  .theme-panel { display: none; }
+  .theme-panel.active { display: block; }
+  .theme-header {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .theme-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .theme-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+  .theme-section { margin-bottom: 26px; }
+  .theme-section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  /* EVENTS LIST */
+  .events {
+    display: grid;
+    gap: 8px;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 14px;
+    padding: 11px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    font-size: 14px;
+    align-items: start;
+  }
+  .event-num {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  /* QUOTES */
+  .quotes { display: grid; gap: 10px; }
+  .quote {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.18s;
+  }
+  .quote:hover { border-color: var(--border); }
+  .quote-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .quote-speaker {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    min-width: 64px;
+  }
+  .quote-text {
+    flex: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+  }
+  .quote-toggle {
+    color: var(--text-faint);
+    font-size: 18px;
+    transition: transform 0.2s;
+  }
+  .quote.open .quote-toggle { transform: rotate(45deg); }
+  .quote-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .quote.open .quote-body { max-height: 600px; }
+  .quote-body-inner {
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border-soft);
+    margin-top: 0;
+    padding-top: 14px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .quote-body-inner strong { color: var(--text); font-weight: 500; }
+  .quote-context {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+  }
+
+  /* APPROACH BOX */
+  .approach {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px;
+    border-radius: 0 3px 3px 0;
+    font-size: 14px;
+  }
+  .approach p { margin-bottom: 10px; color: var(--text-dim); }
+  .approach p:last-child { margin-bottom: 0; }
+  .approach strong { color: var(--text); }
+
+  /* SAMPLE POINTS */
+  .samples { display: grid; gap: 10px; }
+  .sample {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-left: 2px solid var(--green);
+    padding: 14px 18px;
+    border-radius: 0 3px 3px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* PRACTICE QUESTIONS */
+  .questions { display: grid; gap: 8px; }
+  .question {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    padding: 14px 18px;
+    border-radius: 3px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    font-size: 14.5px;
+    align-items: start;
+  }
+  .q-num {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* SPELLINGS */
+  .spell-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 6px;
+  }
+  .spell {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    padding: 9px 14px;
+    border-radius: 3px;
+    font-size: 13.5px;
+  }
+  .spell strong { color: var(--accent); font-weight: 500; }
+
+  /* CHECKLIST */
+  .checklist { display: grid; gap: 6px; }
+  .check-item {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 14px;
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s;
+    align-items: center;
+  }
+  .check-item:hover { border-color: var(--border); }
+  .check-item.done {
+    background: var(--bg-elevated);
+    border-color: var(--accent-soft);
+  }
+  .check-item.done .check-text {
+    color: var(--text-faint);
+    text-decoration: line-through;
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+  }
+  .check-item.done .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check-item.done .check-box::after {
+    content: '✓';
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* CONTEXT BOX */
+  .context-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    padding: 18px 22px;
+    border-radius: 3px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .context-box strong { color: var(--text); font-weight: 500; }
+  .context-box p { margin-bottom: 10px; }
+  .context-box p:last-child { margin-bottom: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    body { padding: 20px 14px 60px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+    .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    .time-detail { grid-template-columns: 1fr; }
+    .quote-header { flex-wrap: wrap; }
+    .quote-speaker { min-width: auto; }
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .quote-body { max-height: none !important; }
+    .theme-panel { display: block !important; page-break-after: always; }
+    .theme-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="label">Edexcel iGCSE English Literature 4ET1 / Test Preparation</div>
+    <h1>A View <span class="italic">from the</span> Bridge</h1>
+    <p class="subtitle">Tomorrow: a 45-minute essay on character or theme, worth 30 marks. This is your one-stop revision pack.</p>
+    <div class="meta">
+      <span><strong>Author:</strong> Arthur Miller (1955)</span>
+      <span><strong>Setting:</strong> Red Hook, Brooklyn</span>
+      <span><strong>Target grade:</strong> 8</span>
+    </div>
+  </div>
+
+  <!-- THE FORMULA -->
+  <section>
+    <h2>The Essay Formula</h2>
+    <p class="section-intro">One structure. Use it for every paragraph, no matter what the question is.</p>
+    <div class="card card-accent">
+      <div class="formula-grid">
+        <div class="formula-step">
+          <div class="formula-letter">P</div>
+          <div class="formula-name">Point</div>
+          <div class="formula-desc">A clear sentence that directly answers the question. State what Miller is doing.</div>
+        </div>
+        <div class="formula-step">
+          <div class="formula-letter">E</div>
+          <div class="formula-name">Evidence</div>
+          <div class="formula-desc">Embedded quote (short, dropped into your sentence). Use quotation marks.</div>
+        </div>
+        <div class="formula-step">
+          <div class="formula-letter">A</div>
+          <div class="formula-name">Analysis</div>
+          <div class="formula-desc">Zoom in on one specific word or technique. What does it suggest?</div>
+        </div>
+        <div class="formula-step">
+          <div class="formula-letter">L</div>
+          <div class="formula-name">Link</div>
+          <div class="formula-desc">Audience effect, context, or theme. Loop back to the question.</div>
+        </div>
+      </div>
+      <div class="formula-example">
+        <strong>P:</strong> Miller presents Eddie's love for Catherine as inappropriate from the start.
+        <strong>E:</strong> When Catherine wears a new skirt, Eddie tells her she is "walkin' wavy".
+        <strong>A:</strong> The adjective "wavy" suggests a sexualised gaze, not a guardian's concern.
+        <strong>L:</strong> This makes the audience uncomfortable, signalling early that Eddie's feelings are the source of the tragedy to come.
+      </div>
+    </div>
+  </section>
+
+  <!-- TIME PLAN -->
+  <section>
+    <h2>Your 45-Minute Plan</h2>
+    <p class="section-intro">Time management is your biggest risk. Stick to these blocks. Use the clock or a watch.</p>
+    <div class="card">
+      <div class="time-track">
+        <div class="time-block time-plan" style="flex: 5;">5 min</div>
+        <div class="time-block time-intro" style="flex: 3;">3 min</div>
+        <div class="time-block time-body" style="flex: 30;">30 min: 3 paragraphs (10 min each)</div>
+        <div class="time-block time-conclude" style="flex: 4;">4 min</div>
+        <div class="time-block time-check" style="flex: 3;">3 min</div>
+      </div>
+      <div class="time-detail">
+        <div><strong>0 to 5: Plan.</strong> Underline keywords in the question. Pick three ideas. List two quotes per idea.</div>
+        <div><strong>5 to 8: Introduction.</strong> One sentence answer. Preview your three ideas.</div>
+        <div><strong>8 to 38: Three body paragraphs.</strong> P-E-A-L for each. Stop when the clock says go.</div>
+        <div><strong>38 to 42: Conclusion.</strong> Sum up your judgement. Do not introduce new ideas.</div>
+        <div><strong>42 to 45: Check.</strong> Spelling. Names. Have you actually answered the question?</div>
+        <div><strong>If you run late:</strong> a short third paragraph beats a missing one. A short conclusion beats no conclusion.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section>
+    <h2>The Seven Themes</h2>
+    <p class="section-intro">Tap a theme to load its events, quotes, approach, and sample sentences.</p>
+
+    <div class="theme-nav" id="themeNav">
+      <button class="theme-btn active" data-theme="t1"><span class="theme-btn-num">I.</span>Honour and Betrayal</button>
+      <button class="theme-btn" data-theme="t2"><span class="theme-btn-num">II.</span>Justice and the Law</button>
+      <button class="theme-btn" data-theme="t3"><span class="theme-btn-num">III.</span>Family, Gender, Patriarchy</button>
+      <button class="theme-btn" data-theme="t4"><span class="theme-btn-num">IV.</span>Maturity and Self-Knowledge</button>
+      <button class="theme-btn" data-theme="t5"><span class="theme-btn-num">V.</span>Conflict: Legal, Moral, Emotional</button>
+      <button class="theme-btn" data-theme="t6"><span class="theme-btn-num">VI.</span>Love and Sexuality</button>
+      <button class="theme-btn" data-theme="t7"><span class="theme-btn-num">VII.</span>Tragedy</button>
+    </div>
+
+    <!-- THEME 1: HONOUR AND BETRAYAL -->
+    <div class="theme-panel active" id="t1">
+      <div class="theme-header">
+        <div class="theme-title">I. Honour and Betrayal</div>
+        <div class="theme-sub">Includes manliness. The values that destroy Eddie are the same ones that gave him his identity.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Eddie tells the Vinny Bolzano story early on. Vinny snitched on his uncle and was disowned. This is the play's first warning.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Eddie repeatedly attacks Rodolpho's manliness, criticising his singing, cooking, and dressmaking.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Eddie boxes Rodolpho under the cover of "teaching" him, and lands a real blow.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Marco lifts the chair like a weapon over Eddie's head. A silent warning that Marco can match him.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Eddie kisses Rodolpho on the lips to "expose" him. He humiliates himself instead.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Eddie phones Immigration. The betrayal that Vinny's story foreshadowed.</span></div>
+          <div class="event"><span class="event-num">7.</span><span>Marco spits in Eddie's face in front of the community and names him a killer.</span></div>
+          <div class="event"><span class="event-num">8.</span><span>Eddie demands his "name" back. Marco refuses. They fight. Marco kills Eddie with his own knife.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"a word that you gave away"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Full line: "You can quicker get back a million dollars that was stole than a word that you gave away." Said about Vinny Bolzano.</div>
+              <strong>What it does:</strong> Eddie himself sets up the moral law that he will later break. The hyperbole "million dollars" shows how seriously the community takes loyalty. This is dramatic irony at its sharpest. Eddie speaks his own future judgement.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"He sings, he cooks, he could make dresses"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie complains to Beatrice and Alfieri about Rodolpho.</div>
+              <strong>What it does:</strong> The list ridicules Rodolpho for traits Eddie reads as feminine. "Make dresses" is the most loaded, suggesting Rodolpho is not a "real man". Miller exposes Eddie's narrow definition of masculinity, which he uses as a weapon.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"I want my name!"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie's confrontation with Marco at the end of the play.</div>
+              <strong>What it does:</strong> "Name" stands for honour, reputation, and identity. The exclamation shows desperation. Eddie has lost everything else and still believes his name can be returned, which proves he does not understand what he has done.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Marco</span>
+              <span class="quote-text">"He killed my children"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Marco names Eddie a killer in the street, in front of the community.</div>
+              <strong>What it does:</strong> The metaphor of murdered children magnifies the betrayal. Marco's children back in Italy depend on his wages. By calling Immigration, Eddie has cut off their food. The simplicity of the line is what makes it devastating.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Marco</span>
+              <span class="quote-text">"In my country he would be dead by now"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Marco speaks to Alfieri about Eddie's betrayal.</div>
+              <strong>What it does:</strong> Marco articulates the Sicilian code clearly. Justice in his world is direct and fatal. "My country" reminds the audience this is an immigrant story where two value systems clash.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"something perversely pure calls to me from his memory"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's closing speech, eulogising Eddie after his death.</div>
+              <strong>What it does:</strong> The oxymoron "perversely pure" captures the play's moral ambiguity. Eddie was destructive but also wholly himself, refusing to compromise. Miller resists giving the audience an easy verdict.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Frame the argument:</strong> Eddie's tragedy is built on the gap between his loud public values and his hidden private feelings. The Sicilian code of honour gives him his sense of self, then destroys him when he breaks it.</p>
+          <p><strong>Use Vinny Bolzano as your spine:</strong> The story is Miller's foreshadowing device. Reference it in any honour or betrayal answer.</p>
+          <p><strong>Link manliness to anxiety:</strong> Eddie attacks Rodolpho's masculinity because he cannot face his own confused feelings. Manliness in this play is fragile, performed, and used as a weapon.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller presents honour as the deepest value in Eddie's community, which is why his betrayal of Marco and Rodolpho carries the weight of a death sentence.</div>
+          <div class="sample">Eddie's anxious performance of masculinity is Miller's clearest signal that something is wrong long before the final betrayal.</div>
+          <div class="sample">By having Eddie speak the moral code of his community in the opening act, Miller ensures that the audience understands the scale of his eventual betrayal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 2: JUSTICE AND THE LAW -->
+    <div class="theme-panel" id="t2">
+      <div class="theme-header">
+        <div class="theme-title">II. Justice and the Law</div>
+        <div class="theme-sub">Two systems of justice run side by side. American law and Sicilian honour. Eddie is crushed between them.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Alfieri opens the play by setting up the conflict: lawyers are not trusted in this community, and the code of honour predates American law.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Eddie visits Alfieri to ask if there is any law against Catherine marrying Rodolpho. Alfieri says no.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Alfieri warns Eddie that his only legal option is to report the cousins, but this would be morally wrong.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Eddie phones Immigration. He uses the official law to harm those his community would protect.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Marco is released on bail. Alfieri makes him promise not to take revenge. Marco agrees, but only formally.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Marco kills Eddie. Sicilian justice has the final word.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"Now we settle for half"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's opening speech.</div>
+              <strong>What it does:</strong> "Settle" suggests reluctant compromise. The community has half-accepted American law, sacrificing the old fierce code. The line announces Eddie's fatal flaw in advance: he cannot settle for half, and that is what destroys him.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"justly shot by unjust men"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's opening speech, describing local history.</div>
+              <strong>What it does:</strong> The oxymoron captures the heart of the play. Justice is not fixed; it depends on whose side you are on. What is just to the community can be unjust to the law, and the other way round.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"Morally and legally you have no rights"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri to Eddie, when Eddie tries to find a legal way to stop Catherine and Rodolpho.</div>
+              <strong>What it does:</strong> The pairing "morally and legally" closes both routes. Eddie has no claim under any system. Alfieri is the only character who fully understands both worlds, which is why his powerlessness is so painful.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Marco</span>
+              <span class="quote-text">"All the law is not in a book"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Marco speaking to Alfieri before being released on bail.</div>
+              <strong>What it does:</strong> Marco rejects American law as the final word. The metaphor of the book reduces written law to a man-made object, smaller than the older code Marco lives by. Miller gives Marco moral clarity that Eddie lacks.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"I want my respect"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie demands respect from Beatrice, then later from Marco.</div>
+              <strong>What it does:</strong> Eddie's idea of justice is personal and emotional. Respect is what he wants, but he has lost the right to it. Miller shows that Eddie confuses his own feelings with universal moral law.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Context that lifts your answer</div>
+        <div class="context-box">
+          <p><strong>Miller's politics:</strong> Miller wrote the play in 1955, two years after he was called to testify before the House Un-American Activities Committee. He refused to name names. Eddie's betrayal is shaped by Miller's hatred of informers.</p>
+          <p><strong>The Sicilian code:</strong> Many Italian-American immigrants in 1950s Brooklyn brought a tradition of "omertà", the code of silence. Honour, family, and loyalty mattered more than the law. The play sits exactly on this fault line.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Use Alfieri as your bridge:</strong> Alfieri is the only character who can see both legal systems. Quote him to set up your argument.</p>
+          <p><strong>Show the gap, not just the conflict:</strong> Top answers do not just say "law vs honour clash". They show that Eddie tries to use the law to do what only personal vengeance could achieve, and fails.</p>
+          <p><strong>Link to context, briefly:</strong> One sentence on Miller's HUAC experience or on Sicilian omertà earns AO4 marks.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller establishes the conflict between American law and Sicilian justice from the very first speech, and this tension drives every choice Eddie makes.</div>
+          <div class="sample">Through Alfieri, Miller dramatises the limits of legal authority in a community whose deepest loyalties lie elsewhere.</div>
+          <div class="sample">Eddie's tragedy is that he tries to use the law as an instrument of personal revenge, only to discover that his community has older, harsher rules.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 3: FAMILY, GENDER, PATRIARCHY -->
+    <div class="theme-panel" id="t3">
+      <div class="theme-header">
+        <div class="theme-title">III. Family, Gender, Patriarchy and Community</div>
+        <div class="theme-sub">Eddie's authority as the man of the house is the foundation of his identity. When women refuse it, his world collapses.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Eddie tries to control Catherine's job decision, citing her safety and inexperience.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Beatrice asks Eddie when she will be his "wife" again. He cannot answer.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Beatrice tells Catherine she is a grown woman now and must change how she behaves around Eddie.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Catherine and Rodolpho become engaged. Eddie loses his place as the central man in her life.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Marco arrives as a different model of patriarchy. A father providing for his children, and a man of action.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>The community gathers at the end. Eddie is publicly isolated. He has lost his place in the patriarchal order.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"When am I gonna be a wife again, Eddie?"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice asks Eddie about the breakdown of their marriage.</div>
+              <strong>What it does:</strong> The question form is gentle but devastating. "Again" implies they once had a real marriage. Beatrice names what Eddie cannot. Miller makes her one of the most clear-eyed characters in the play.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you're a grown woman now"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice tells Catherine to grow up and stop sitting on Eddie's lap and walking around in front of him in her slip.</div>
+              <strong>What it does:</strong> Beatrice forces Catherine to recognise her own gender and what it means in this house. The line is the play's pivot point. After this, Catherine starts pulling away.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Catherine</span>
+              <span class="quote-text">"He's my husband"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Catherine claims Rodolpho in front of Eddie.</div>
+              <strong>What it does:</strong> The possessive "my" mirrors the language Eddie has used about her. Catherine takes the patriarchal language and turns it on him. She no longer belongs to Eddie.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"I want my respect"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie repeats this line throughout the second half.</div>
+              <strong>What it does:</strong> Respect, in Eddie's mind, is owed to him because he is the man of the house. The repetition shows how desperate he is to reassert authority that is already gone.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you can never have her!"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice shouts the truth at Eddie just before his death.</div>
+              <strong>What it does:</strong> Finally Beatrice names the unspeakable. The exclamation mark and the absolute "never" force the truth into the open. Miller gives this moment of revelation to Beatrice, the wife Eddie has neglected.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Make Beatrice central:</strong> Many students focus only on Eddie. The strongest answers track Beatrice's growing courage to speak.</p>
+          <p><strong>Show the contrast between Eddie and Marco:</strong> Both are patriarchs, but Marco's authority is moral (providing for family). Eddie's has rotted into possessiveness.</p>
+          <p><strong>Note the community as a character:</strong> The neighbours appear at the end. Their silent witness is itself a form of judgement. Eddie has been cast out.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller examines how rigid patriarchal authority corrupts itself when it cannot adapt to women claiming their own lives.</div>
+          <div class="sample">Beatrice is the moral centre of the household, the only one with the courage to name what is happening.</div>
+          <div class="sample">By placing Marco beside Eddie, Miller shows two visions of fatherhood: one rooted in sacrifice, the other in possession.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 4: MATURITY AND SELF-KNOWLEDGE -->
+    <div class="theme-panel" id="t4">
+      <div class="theme-header">
+        <div class="theme-title">IV. Maturity and Self-Knowledge</div>
+        <div class="theme-sub">Catherine grows up. Eddie refuses to. The whole tragedy comes from this gap.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Catherine takes the stenographer's job, stepping into adulthood for the first time.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Beatrice has the pivotal conversation with Catherine about behaving like a grown woman.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Catherine and Rodolpho fall in love and become engaged. She begins to think for herself.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Eddie visits Alfieri but cannot hear what he is being told. Self-deception is total.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Eddie kisses Catherine. He still does not understand what he has just revealed.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Catherine tells Beatrice she has to leave. She names her own freedom.</span></div>
+          <div class="event"><span class="event-num">7.</span><span>Eddie dies still demanding his "name" back, never understanding what he has done.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you can't act like a baby"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice to Catherine, demanding she stop her childlike behaviour with Eddie.</div>
+              <strong>What it does:</strong> "Baby" sums up Catherine's pre-play state. Beatrice forces her to choose between staying a child and becoming an adult. The blunt direct address shows how much courage it takes to say this.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Catherine</span>
+              <span class="quote-text">"I think I have to get out, B."</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Catherine confides in Beatrice that she must leave Eddie's house.</div>
+              <strong>What it does:</strong> The hesitancy of "I think" softens the line, but the meaning is firm. Catherine has finally seen what Beatrice has long known. The nickname "B." shows the alliance of the two women.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"What do you want from me!"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie shouts at Beatrice in the second half of the play.</div>
+              <strong>What it does:</strong> The line shows Eddie's complete inability to see himself. He genuinely does not know. Miller uses this to mark Eddie's tragic blindness, the opposite of self-knowledge.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"He allowed himself to be wholly known"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's closing speech.</div>
+              <strong>What it does:</strong> The phrase is double-edged. Eddie was wholly known to Alfieri and to the audience but never to himself. "Wholly" suggests completeness. Miller's tragic verdict is that Eddie was real, not pretending, even as he was destructive.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Pair Catherine and Eddie:</strong> The strongest answers show that her growth and his refusal are two sides of the same story.</p>
+          <p><strong>Make Beatrice the catalyst:</strong> Catherine grows because Beatrice forces her to. Without that conversation, the play would not have its turning point.</p>
+          <p><strong>Show that Eddie's flaw is not knowing:</strong> His tragic flaw (hamartia) is not lust on its own. It is his refusal to acknowledge what he feels. That is what makes him a Greek tragic hero.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller stages Catherine's growth into adulthood as the central engine of the play's tragedy.</div>
+          <div class="sample">Eddie's refusal to know himself is the deepest cause of his destruction, not the feelings themselves.</div>
+          <div class="sample">By the end, only Beatrice and Alfieri see clearly. Catherine has joined them. Eddie dies still in the dark.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 5: CONFLICT -->
+    <div class="theme-panel" id="t5">
+      <div class="theme-header">
+        <div class="theme-title">V. Conflict: Legal, Moral, Social, Emotional</div>
+        <div class="theme-sub">Four kinds of conflict layer on top of one another. Eddie cannot win any of them.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">The four conflicts mapped</div>
+        <div class="approach">
+          <p><strong>Legal:</strong> The cousins are in America illegally. Eddie phones Immigration. The state takes Marco and Rodolpho into custody.</p>
+          <p><strong>Moral:</strong> The community has its own ethical code. Loyalty, silence, family. Eddie's call breaks all three.</p>
+          <p><strong>Social:</strong> Eddie's standing depends on the community. After his betrayal he is shunned in the street.</p>
+          <p><strong>Emotional:</strong> Eddie's hidden feelings for Catherine drive every other conflict. He can never name them.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>The cousins arrive illegally. The community welcomes them. Legal vs moral split is set up.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Eddie visits Alfieri, looking for a legal solution to an emotional problem.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>The chair-lifting scene. Marco and Eddie compete in a moment of physical, almost ritual, conflict.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Eddie's call to Immigration. He chooses legal action and pays the social and moral price.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Marco's public spitting. Social judgement is delivered.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Eddie demands his name back. Emotional and moral pleas collide. He gets nothing.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"Morally and legally you have no rights"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> Alfieri lists the two systems and tells Eddie both of them shut him out. The line shows that Eddie's claim is purely emotional, and the world has no place for it.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"a word that you gave away"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> Eddie speaks the moral law of his community in act one. By act two he has broken it. The same words become his condemnation.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Marco</span>
+              <span class="quote-text">"All the law is not in a book"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> Marco rejects American law as the final authority. The metaphor flattens the law into a single object, smaller than the moral order he obeys.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you want somethin' else, Eddie, and you can never have her!"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> The emotional conflict finally surfaces. Beatrice forces it into language. The euphemism "somethin' else" shows even she cannot say the full truth aloud.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Use the four-layer model:</strong> If the question is broad, structure your answer as legal then moral then social then emotional, showing how Miller layers them.</p>
+          <p><strong>Show that the emotional conflict is the engine:</strong> Eddie's hidden feelings drive every other clash. Without them, no betrayal, no death.</p>
+          <p><strong>Quote Alfieri:</strong> He is the play's commentator on these conflicts. Use him to anchor your argument.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller layers four kinds of conflict in the play, and Eddie's tragedy is that he cannot win any of them because he cannot name what he wants.</div>
+          <div class="sample">The legal conflict is real, but Miller makes clear that the emotional conflict is the engine of everything else.</div>
+          <div class="sample">By placing American law and Sicilian morality side by side, Miller forces the audience to see that Eddie's claim has no home in either system.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 6: LOVE AND SEXUALITY -->
+    <div class="theme-panel" id="t6">
+      <div class="theme-header">
+        <div class="theme-title">VI. Love and Sexuality</div>
+        <div class="theme-sub">Includes Eddie's relationship with Catherine. Name the inappropriate nature directly. The examiner rewards students who do.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Catherine shows off her new skirt and stockings. Eddie reacts with discomfort and possessiveness.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Catherine gets the stenographer's job. Eddie is upset out of all proportion.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Beatrice asks when she will be a wife again. The marriage is sexually broken.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>Catherine and Rodolpho's relationship deepens. They sleep together (offstage).</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Eddie kisses Catherine on the lips, in front of Rodolpho.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Eddie kisses Rodolpho. He claims it was to "expose" Rodolpho, but it exposes Eddie instead.</span></div>
+          <div class="event"><span class="event-num">7.</span><span>Beatrice finally names what Eddie wants from Catherine.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Eddie</span>
+              <span class="quote-text">"you're walkin' wavy"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie comments on Catherine's new skirt.</div>
+              <strong>What it does:</strong> The adjective "wavy" sexualises Catherine's walk. A guardian might tell a niece her skirt is too short. Only a man with other feelings would notice the way she moves.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you're like a Madonna to him"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice tells Catherine how Eddie sees her.</div>
+              <strong>What it does:</strong> The comparison to the Virgin Mary reveals Eddie's fixation on Catherine's sexual purity. A guardian does not think of a niece this way. Miller uses Beatrice to name what is in front of the audience.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Stage direction</span>
+              <span class="quote-text">"and suddenly kisses her"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Eddie kisses Catherine on the mouth in front of Rodolpho.</div>
+              <strong>What it does:</strong> The adverb "suddenly" suggests loss of control. The action makes the unspeakable visible. Miller pushes the scene to its most uncomfortable moment so the audience can no longer pretend not to see.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Catherine</span>
+              <span class="quote-text">"He thinks he's my father"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Catherine to Beatrice, frustrated with Eddie's control.</div>
+              <strong>What it does:</strong> Catherine names the role Eddie has assumed. The line is both true (he raised her) and untrue (his feelings are not paternal). Miller uses Catherine's innocence to expose the impossibility of Eddie's position.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Beatrice</span>
+              <span class="quote-text">"you can never have her!"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Beatrice's final confrontation with Eddie before his death.</div>
+              <strong>What it does:</strong> "Have her" is sexual ownership. Beatrice finally says the word "never" out loud. The exclamation breaks the silence the play has held for two acts.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Name the inappropriate nature directly:</strong> Do not write that Eddie is "loving and protective". Examiners reward students who say plainly that his feelings are sexual and inappropriate.</p>
+          <p><strong>Track the build-up:</strong> Each event in the list above is a step closer to the kiss. Show that Miller does not reveal everything at once. He accumulates discomfort.</p>
+          <p><strong>Use Beatrice as the audience's voice:</strong> She sees what we see. Her lines name what the play makes visible.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller makes the audience deeply uncomfortable about Eddie's feelings for Catherine through accumulating moments of inappropriate behaviour, none of which can be explained away by guardianship.</div>
+          <div class="sample">Eddie's desire is the play's open secret, fully understood by Beatrice and Alfieri but unsayable in their world.</div>
+          <div class="sample">By using Beatrice to name what the play has refused to say, Miller forces the audience to recognise the truth Eddie cannot face himself.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 7: TRAGEDY -->
+    <div class="theme-panel" id="t7">
+      <div class="theme-header">
+        <div class="theme-title">VII. Tragedy</div>
+        <div class="theme-sub">Miller wrote this as a Greek tragedy. The shape of the play is part of its meaning.</div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">The structure as tragedy</div>
+        <div class="approach">
+          <p><strong>Alfieri as Chorus:</strong> Like the Chorus in Greek drama, Alfieri tells the audience what is coming and comments on the action. He cannot stop it.</p>
+          <p><strong>Hamartia (tragic flaw):</strong> Eddie's flaw is his obsessive, unacknowledged love for Catherine. He cannot see it, so he cannot control it.</p>
+          <p><strong>Hubris (excessive pride):</strong> Eddie believes he is right. He demands his "name" even after his community has cast him out.</p>
+          <p><strong>Catharsis:</strong> The death scene releases the tension Alfieri set up in the opening speech. The audience leaves shaken but cleansed.</p>
+          <p><strong>Inevitability:</strong> Alfieri tells us in scene one how it ends. Everything that follows is the working out of fate.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key events to know</div>
+        <div class="events">
+          <div class="event"><span class="event-num">1.</span><span>Alfieri's opening speech announces the tragedy. The audience knows from the start how it ends.</span></div>
+          <div class="event"><span class="event-num">2.</span><span>Vinny Bolzano story foreshadows Eddie's betrayal and disgrace.</span></div>
+          <div class="event"><span class="event-num">3.</span><span>Eddie visits Alfieri twice. The visits are like a hero consulting an oracle who cannot save him.</span></div>
+          <div class="event"><span class="event-num">4.</span><span>The chair-lifting scene marks the start of Eddie's downfall.</span></div>
+          <div class="event"><span class="event-num">5.</span><span>Eddie's call to Immigration is the act of self-destruction.</span></div>
+          <div class="event"><span class="event-num">6.</span><span>Eddie dies on his own knife in his wife's arms. The tragic ending Alfieri predicted.</span></div>
+          <div class="event"><span class="event-num">7.</span><span>Alfieri's closing speech delivers the eulogy and the moral verdict.</span></div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Key quotations</div>
+        <div class="quotes">
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"I watched it run its bloody course"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's opening speech.</div>
+              <strong>What it does:</strong> "Course" implies a fixed path that cannot be diverted. "Bloody" announces violence. Together they signal classical tragedy. The audience knows the ending; the suspense is in watching it unfold.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"destiny"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> Alfieri repeats the language of fate throughout. The word brings Greek tragedy directly into the speech. Eddie is not unlucky; he is fated.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"He allowed himself to be wholly known"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <div class="quote-context">Alfieri's closing speech.</div>
+              <strong>What it does:</strong> The eulogy treats Eddie as a tragic hero. "Wholly known" is a kind of compliment. He was complete, even in his destructiveness. The phrase is the play's final ambivalent verdict.
+            </div></div>
+          </div>
+          <div class="quote">
+            <div class="quote-header">
+              <span class="quote-speaker">Alfieri</span>
+              <span class="quote-text">"And so I mourn him with a certain... alarm"</span>
+              <span class="quote-toggle">+</span>
+            </div>
+            <div class="quote-body"><div class="quote-body-inner">
+              <strong>What it does:</strong> The pause before "alarm" shows Alfieri choosing his word carefully. He grieves but is also disturbed. Miller refuses to let the audience leave with an easy feeling.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Context that lifts your answer</div>
+        <div class="context-box">
+          <p><strong>Greek tragedy:</strong> Miller modelled the play on classical tragedy. He wanted the structure (a chorus, a tragic hero with a flaw, an inevitable ending) to give Eddie's story scale.</p>
+          <p><strong>Aristotle:</strong> Aristotle defined tragedy as the fall of a hero through hamartia, ending in catharsis for the audience. Miller follows this exactly.</p>
+          <p><strong>Why it matters:</strong> Eddie is a longshoreman in 1950s Brooklyn. Miller insists he can be a tragic hero on the same terms as Oedipus or Agamemnon. Ordinary lives can carry tragic weight.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">How to write about it</div>
+        <div class="approach">
+          <p><strong>Always link to Greek tragedy:</strong> If the question is about tragedy, Aristotle, hamartia, and the Chorus all earn marks. Use the technical vocabulary.</p>
+          <p><strong>Use Alfieri's speeches as bookends:</strong> Quote the opening and the closing in the same essay. They frame the whole tragedy.</p>
+          <p><strong>Show the inevitability:</strong> The audience knows the ending from the first scene. That is what creates dramatic irony, the central tragic effect.</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="theme-section-label">Sample point sentences</div>
+        <div class="samples">
+          <div class="sample">Miller deliberately structures A View from the Bridge as a Greek tragedy, signalling the inevitable ending from the very first scene.</div>
+          <div class="sample">Eddie is a modern tragic hero whose hamartia is his refusal to acknowledge his own feelings, and Miller uses Alfieri as a Chorus to frame his fall.</div>
+          <div class="sample">The play insists that an ordinary longshoreman can carry the weight of classical tragedy, that Eddie's fate has the same shape as Oedipus's.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PRACTICE QUESTIONS -->
+  <section>
+    <h2>Practice Questions</h2>
+    <p class="section-intro">Pick one. Plan it in five minutes using the formula. Stop and check your plan against the themes above before writing.</p>
+    <div class="questions">
+      <div class="question"><span class="q-num">1.</span><span>Explore how Miller presents Eddie's relationship with Catherine in <em>A View from the Bridge</em>.</span></div>
+      <div class="question"><span class="q-num">2.</span><span>How does Miller present masculinity in <em>A View from the Bridge</em>?</span></div>
+      <div class="question"><span class="q-num">3.</span><span>Explore the importance of justice and the law in <em>A View from the Bridge</em>.</span></div>
+      <div class="question"><span class="q-num">4.</span><span>How does Miller present family relationships in <em>A View from the Bridge</em>?</span></div>
+      <div class="question"><span class="q-num">5.</span><span>Explore how Miller presents the theme of betrayal in the play.</span></div>
+      <div class="question"><span class="q-num">6.</span><span>How does Miller use Alfieri to develop ideas in <em>A View from the Bridge</em>?</span></div>
+      <div class="question"><span class="q-num">7.</span><span>Explore how Miller presents Beatrice in the play.</span></div>
+      <div class="question"><span class="q-num">8.</span><span>How does Miller present the play as a tragedy?</span></div>
+    </div>
+  </section>
+
+  <!-- SPELLINGS -->
+  <section>
+    <h2>Tricky Spellings</h2>
+    <p class="section-intro">These come up most. Examiners notice. Lock them in tonight.</p>
+    <div class="spell-grid">
+      <div class="spell"><strong>Alfieri</strong> (not Alferi)</div>
+      <div class="spell"><strong>Rodolpho</strong> (not Rodolfo)</div>
+      <div class="spell"><strong>Beatrice</strong></div>
+      <div class="spell"><strong>Catherine</strong></div>
+      <div class="spell"><strong>Sicilian</strong></div>
+      <div class="spell"><strong>patriarchal</strong></div>
+      <div class="spell"><strong>masculinity</strong></div>
+      <div class="spell"><strong>foreshadowing</strong></div>
+      <div class="spell"><strong>tragedy</strong> / tragic</div>
+      <div class="spell"><strong>protagonist</strong></div>
+      <div class="spell"><strong>antagonist</strong></div>
+      <div class="spell"><strong>hamartia</strong></div>
+      <div class="spell"><strong>catharsis</strong></div>
+      <div class="spell"><strong>soliloquy</strong></div>
+      <div class="spell"><strong>inevitability</strong></div>
+      <div class="spell"><strong>immigrant</strong></div>
+      <div class="spell"><strong>vulnerability</strong></div>
+      <div class="spell"><strong>possessiveness</strong></div>
+      <div class="spell"><strong>oxymoron</strong></div>
+      <div class="spell"><strong>juxtaposition</strong></div>
+      <div class="spell"><strong>protagonist</strong></div>
+      <div class="spell"><strong>audience</strong></div>
+    </div>
+  </section>
+
+  <!-- WHAT EXAMINERS WANT -->
+  <section>
+    <h2>What the Examiner Wants</h2>
+    <p class="section-intro">For Edexcel iGCSE 4ET1, drama essays test three things. Hit all three in every paragraph.</p>
+    <div class="card">
+      <div style="display: grid; grid-template-columns: 64px 1fr; gap: 18px 24px; font-size: 14px;">
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent); font-weight: 600;">AO1</div>
+        <div><strong>Knowledge and personal response.</strong> Show you know the play. Use specific events and quotes. Have a clear argument that answers the question.</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent); font-weight: 600;">AO2</div>
+        <div><strong>Language, form, structure.</strong> Analyse specific words, stage directions, dramatic devices. Zoom in. Show how Miller's choices create meaning.</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent); font-weight: 600;">AO4</div>
+        <div><strong>Context.</strong> Link to 1950s Brooklyn, Sicilian immigration, Greek tragedy, or Miller's HUAC experience. One or two well-placed sentences are enough.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CHECKLIST -->
+  <section>
+    <h2>Final Checklist</h2>
+    <p class="section-intro">Tick before you put your pen down. Click any box to check it off.</p>
+    <div class="checklist" id="checklist">
+      <div class="check-item"><div class="check-box"></div><div class="check-text">I underlined the keywords in the question.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">My introduction directly answers the question in one sentence.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">I have three body paragraphs, each starting with a clear point.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">Every paragraph has at least one short embedded quote.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">After every quote I have analysed at least one specific word or technique.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">I have linked back to the question at the end of each paragraph.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">I have included one or two sentences of context (Greek tragedy, 1950s Brooklyn, HUAC).</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">My conclusion sums up my judgement without introducing new ideas.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">Alfieri, Rodolpho, Beatrice, Catherine all spelled correctly.</div></div>
+      <div class="check-item"><div class="check-box"></div><div class="check-text">I checked the time and finished within 45 minutes.</div></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Theme tabs
+  const buttons = document.querySelectorAll('.theme-btn');
+  const panels = document.querySelectorAll('.theme-panel');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-theme');
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({ top: btn.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+    });
+  });
+
+  // Quote toggles
+  document.querySelectorAll('.quote').forEach(q => {
+    q.addEventListener('click', () => q.classList.toggle('open'));
+  });
+
+  // Checklist
+  document.querySelectorAll('.check-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('done'));
+  });
+</script>
+</body>
+</html>
